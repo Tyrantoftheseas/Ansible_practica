@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  ubuntu1:
+    build: .
+    container_name: ubuntu-server-1
+    hostname: ubuntu1
+    networks:
+      ansible-net:
+        ipv4_address: 172.20.0.11
+    ports:
+      - '2221:22'
+    restart: unless-stopped
+
+  ubuntu2:
+    build: .
+    container_name: ubuntu-server-2
+    hostname: ubuntu2
+    networks:
+      ansible-net:
+        ipv4_address: 172.20.0.12
+    ports:
+      - '2222:22'
+    restart: unless-stopped
+
+  ubuntu3:
+    build: .
+    container_name: ubuntu-server-3
+    hostname: ubuntu3
+    networks:
+      ansible-net:
+        ipv4_address: 172.20.0.13
+    ports:
+      - '2223:22'
+    restart: unless-stopped
+
+  ubuntu4:
+    build: .
+    container_name: ubuntu-server-4
+    hostname: ubuntu4
+    networks:
+      ansible-net:
+        ipv4_address: 172.20.0.14
+    ports:
+      - '2224:22'
+    restart: unless-stopped
+
+  ubuntu5:
+    build: .
+    container_name: ubuntu-server-5
+    hostname: ubuntu5
+    networks:
+      ansible-net:
+        ipv4_address: 172.20.0.15
+    ports:
+      - '2225:22'
+    restart: unless-stopped
+
+networks:
+  ansible-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
